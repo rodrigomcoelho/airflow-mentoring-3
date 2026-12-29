@@ -6,27 +6,28 @@ authors = ["Rodrigo Coelho <rodrigo.coelho@hotmail.com.br>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "3.10.12"
-apache-airflow = "^2.9.0"
-minio = "^7.2.5"
-apache-airflow-providers-amazon = "^8.19.0"
+python = ">=3.12,<3.14"
+apache-airflow = "^3.4.1"
+apache-airflow-providers-standard = "^1.23.0"
+minio = "^7.2.20"
+apache-airflow-providers-amazon = "^9.43.0"
 
 [tool.poetry.group.dev.dependencies]
-black = "^24.3.0"
-isort = "^5.13.1"
-autoflake = "^2.2.1"
-taskipy = "^1.12.2"
+black = "^26.12.0"
+isort = "^9.0.2"
+autoflake = "^2.4.0"
+taskipy = "^1.14.1"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.black]
-target_version = ["py310"]
+target_version = ["py313"]
 
 [tool.isort]
 profile = "black"
-py_version = "310"
+py_version = "313"
 known_first_party = "plugins/"
 
 [tool.autoflake]

@@ -6,10 +6,10 @@ from datetime import datetime
 from random import randrange
 from time import sleep
 
-from airflow import DAG
-from airflow.operators.empty import EmptyOperator
-from airflow.operators.python import PythonOperator
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 from resources.utils.date import TIMEZONE
 
@@ -43,7 +43,7 @@ with DAG(
         "trigger": TriggerDagRunOperator(
             task_id="trigger",
             trigger_dag_id="ingestion.trusted.pokeapi",
-            execution_date="{{ data_interval_start }}",
+            logical_date="{{ data_interval_start }}",
         ),
         "stop": EmptyOperator(task_id="stop"),
     }

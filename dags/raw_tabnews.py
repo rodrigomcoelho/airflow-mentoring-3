@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from airflow import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.empty import EmptyOperator
 
 from resources.operators.tabnews_to_minio import TabNewsToMinIO
 from resources.utils.date import TIMEZONE

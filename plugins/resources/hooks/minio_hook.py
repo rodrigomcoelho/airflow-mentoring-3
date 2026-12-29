@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 from os.path import join
 
-from airflow.providers.amazon.aws.operators.s3 import S3Hook
+from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 
 # {
 #   "endpoint_url": "http://first-airflow-steps-minio-1:9000"

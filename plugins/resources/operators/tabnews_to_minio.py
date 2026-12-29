@@ -1,5 +1,5 @@
-from airflow.models.baseoperator import BaseOperator
-from airflow.utils.context import Context
+from airflow.sdk import BaseOperator
+from airflow.sdk import Context
 
 from resources.hooks.minio_hook import MinIOHook
 from resources.hooks.tabnews_hook import TabNewsHook
@@ -7,7 +7,7 @@ from resources.hooks.tabnews_hook import TabNewsHook
 
 class TabNewsToMinIO(BaseOperator):
 
-    template_fields = "_partition_date"
+    template_fields = ("_partition_date",)
 
     def __init__(
         self,

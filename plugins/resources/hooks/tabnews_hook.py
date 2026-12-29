@@ -2,8 +2,8 @@
 import json
 from time import sleep
 
-from airflow.hooks.base import BaseHook
-from airflow.models.connection import Connection
+from airflow.sdk import BaseHook
+from airflow.sdk import Connection
 from requests import HTTPError, Response, request
 
 

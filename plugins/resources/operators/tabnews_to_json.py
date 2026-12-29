@@ -1,5 +1,5 @@
-from airflow.models.baseoperator import BaseOperator
-from airflow.utils.context import Context
+from airflow.sdk import BaseOperator
+from airflow.sdk import Context
 
 from resources.hooks.json_file_storage_hook import JSONFileStorageHook
 from resources.hooks.tabnews_hook import TabNewsHook
@@ -7,7 +7,7 @@ from resources.hooks.tabnews_hook import TabNewsHook
 
 class TabNewsToJSONFileOperator(BaseOperator):
 
-    template_fields = "_partition_date"
+    template_fields = ("_partition_date",)
 
     def __init__(
         self,

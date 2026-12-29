@@ -3,7 +3,7 @@ from datetime import datetime
 from os import mkdir
 from os.path import exists, join
 
-from airflow.hooks.base import BaseHook
+from airflow.sdk import BaseHook
 
 
 class JSONFileStorageHook(BaseHook):
